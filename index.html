@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ZION RESTO — Premium Enugu Restaurant App</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@700;900&family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Inter,sans-serif}body{background:#FFF7ED;color:#17120E}
+:root{--o:#FF6B00;--d:#16100B;--g:#0F7A44;--gold:#FFB800;--red:#D92D20}
+button{cursor:pointer;border:0}input,select,textarea{outline:none}img{object-fit:cover}a{color:inherit;text-decoration:none}
+.top{background:#16100B;color:#fff;padding:9px 14px;display:flex;justify-content:space-between;font-size:12px;position:sticky;top:0;z-index:100}.top b{color:#FFB800}
+.wrap{max-width:1180px;margin:auto;padding:0 14px}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 0;position:sticky;top:32px;background:#FFF7ED;z-index:90}
+.logo{display:flex;gap:11px;align-items:center}.lm{width:56px;height:56px;background:linear-gradient(135deg,#FF6B00,#D92D20);border-radius:18px;display:grid;place-items:center;font-size:30px;transform:rotate(-4deg);box-shadow:0 10px 20px #FF6B0040}
+.logo h1{font-family:Fraunces,serif;font-size:30px;line-height:.85;letter-spacing:-1px}.logo h1 span{color:#FF6B00}.logo p{font-size:10px;letter-spacing:2.5px;font-weight:900;color:#0F7A44}
+.tabs{display:flex;gap:7px;flex-wrap:wrap}.tab{padding:11px 14px;border-radius:999px;background:#fff;border:1px solid #eee;font-weight:800;font-size:13px}.tab.on{background:#16100B;color:#fff}
+.page{display:none}.page.on{display:block}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:16px;margin:14px 0}
+.heroL{background:#16100B;color:#fff;border-radius:28px;padding:28px;position:relative;overflow:hidden}.heroL h2{font-family:Fraunces,serif;font-size:52px;line-height:.92;letter-spacing:-1px}.heroL h2 i{color:#FF6B00;font-style:normal}.heroL p{color:#ccc;line-height:1.6;margin:14px 0}
+.btn{padding:14px 18px;border-radius:999px;font-weight:800;font-size:14px}.bO{background:#FF6B00;color:#fff}.bW{background:#fff;color:#111}.bG{background:#0F7A44;color:#fff}.bD{background:#16100B;color:#fff}.bGold{background:#FFB800;color:#111}
+.heroR{border-radius:28px;overflow:hidden;position:relative;min-height:360px;background:#FF6B00}.heroR img{position:absolute;inset:0;width:100%;height:100%}.float{position:absolute;left:14px;right:14px;bottom:14px;background:#fff;border-radius:18px;padding:14px;display:flex;justify-content:space-between;align-items:center}
+.badges{display:flex;gap:7px;flex-wrap:wrap;margin-top:14px}.badges span{background:#ffffff1a;padding:7px 10px;border-radius:999px;font-size:12px;font-weight:700}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0}.stat{background:#fff;border:1px solid #F0E6D8;border-radius:20px;padding:16px;text-align:center}.stat b{font-size:24px}.stat small{color:#777}
+.search{display:flex;gap:10px;margin:14px 0}.search input{flex:1;padding:15px 16px;border-radius:999px;border:1px solid #E8DDD0;background:#fff;font-size:15px}
+.chips{display:flex;gap:8px;overflow:auto;padding-bottom:8px}.chip{white-space:nowrap;padding:10px 14px;border-radius:999px;background:#fff;border:1px solid #eee;font-weight:700;font-size:13px}.chip.on{background:#16100B;color:#fff}
+h3.sec{font-family:Fraunces,serif;font-size:30px;margin:18px 0 4px}.sub{color:#777;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card{background:#fff;border-radius:22px;overflow:hidden;border:1px solid #F0E6D8;cursor:pointer}.card .im{height:175px;position:relative}.card .im img{width:100%;height:100%}.card .im span{position:absolute;top:10px;left:10px;background:#fff;padding:6px 9px;border-radius:999px;font-size:11px;font-weight:800}.card .im em{position:absolute;top:10px;right:10px;background:#FFB800;padding:6px 9px;border-radius:999px;font-size:11px;font-weight:800;font-style:normal}.cb{padding:14px}.cb h4{font-size:17px}.cb small{color:#777;line-height:1.4;display:block;margin:5px 0}.pr{display:flex;justify-content:space-between;align-items:center;margin-top:10px}.price{font-weight:900;font-size:18px}.price s{color:#999;font-size:13px}.add{background:#FF6B00;color:#fff;padding:10px 14px;border-radius:999px;font-weight:800}.qty{display:flex;gap:8px;align-items:center}.qty button{width:32px;height:32px;border-radius:50%;background:#eee;font-weight:900}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.box{background:#fff;border-radius:22px;padding:20px;border:1px solid #F0E6D8}.box h4{font-size:19px;margin-bottom:6px}.box p{color:#666;font-size:14px;line-height:1.6}.box input,.box select,.box textarea{width:100%;padding:12px;border-radius:12px;border:1px solid #E8DDD0;margin:6px 0;background:#FFFCF8}
+.pack{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px;text-align:center}.pack div{background:#FFF7ED;border-radius:16px;padding:14px}
+.dark{background:#16100B;color:#fff;border-radius:22px;padding:20px}.dark input{width:100%;padding:13px;border-radius:12px;border:0;margin:10px 0}
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.step{flex:1;min-width:110px;background:#ffffff12;border-radius:14px;padding:12px;text-align:center;font-size:12px}.step.on{background:#FF6B00}.step b{display:block;font-size:18px}
+.qrBox{border:2px dashed #FF6B00;border-radius:18px;padding:16px;text-align:center;background:#fff}.qr{width:140px;height:140px;margin:10px auto;background:#111;color:#fff;display:grid;place-items:center;font-size:44px;border-radius:12px}
+.orderRow{display:flex;gap:10px;align-items:center;padding:12px;border:1px solid #eee;border-radius:16px;margin:8px 0;background:#fff}.orderRow img{width:56px;height:56px;border-radius:12px}.pill{padding:6px 10px;border-radius:999px;font-size:11px;font-weight:800}.pill.green{background:#D1FADF;color:#0F7A44}.pill.orange{background:#FFEAD5;color:#FF6B00}.pill.grey{background:#eee;color:#555}.pill.red{background:#FEE4E2;color:#D92D20}
+.bar{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);background:#16100B;color:#fff;padding:10px 10px 10px 18px;border-radius:999px;display:flex;gap:12px;align-items:center;box-shadow:0 15px 30px #0003;z-index:200;max-width:calc(100% - 20px)}.bar button{background:#FF6B00;color:#fff;padding:11px 16px;border-radius:999px;font-weight:800}
+.modal{position:fixed;inset:0;background:#00000080;display:none;place-items:end center;z-index:300}.modal.open{display:grid}.sheet{background:#fff;width:100%;max-width:580px;max-height:92vh;overflow:auto;border-radius:24px 24px 0 0;padding:20px}.sheet.center{place-self:center;border-radius:22px}
+.line{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px dashed #eee}.line img{width:54px;height:54px;border-radius:12px}
+.tot{display:flex;justify-content:space-between;padding:6px 0;font-weight:700}.tot.total{font-size:19px;border-top:1px solid #eee}
+.banner{background:#0F7A44;color:#fff;padding:13px 16px;border-radius:14px;margin:12px 0;display:none}.banner.show{display:block}
+.kitchen{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}.kcol{background:#FFF7ED;border-radius:18px;padding:14px}.kcol h5{margin-bottom:10px}.kcard{background:#fff;border-radius:14px;padding:12px;margin-bottom:8px;border-left:5px solid #FF6B00}
+.adminStats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.adminStats .stat b{color:#FF6B00}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:10px;text-align:left;border-bottom:1px solid #eee}th{background:#FFF7ED}
+.review{background:#FFF7ED;border-radius:14px;padding:12px;margin:8px 0;font-size:13px}
+footer{background:#16100B;color:#fff;margin-top:30px;padding:28px 14px;text-align:center}footer b{color:#FFB800}
+@media(max-width:860px){.hero{grid-template-columns:1fr}.heroL h2{font-size:38px}.grid{grid-template-columns:repeat(2,1fr)}.two,.stats,.kitchen,.adminStats{grid-template-columns:1fr}.tabs{overflow:auto;flex-wrap:nowrap}}
+@media(max-width:520px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}
+</style></head><body>
+<div class="top"><span>📍 <b>ZION RESTO</b> • Independence Layout, Enugu</span><span>⏱ 8am–11pm • 🚀 25–45 mins • ☎ +234 700 000 0000</span></div>
+<div class="wrap">
+<header><div class="logo"><div class="lm">🔥</div><div><h1>ZION<br><span>RESTO</span></h1><p>ENUGU • LOCAL CUISINE</p></div></div>
+<div class="tabs">
+<button class="tab on" data-p="home" onclick="go('home')">🏠 Home</button>
+<button class="tab" data-p="menu" onclick="go('menu')">🍲 Menu</button>
+<button class="tab" data-p="track" onclick="go('track')">📦 Track</button>
+<button class="tab" data-p="booking" onclick="go('booking')">🎂 Book / Event</button>
+<button class="tab" data-p="qr" onclick="go('qr')">📷 QR / Tables</button>
+<button class="tab" data-p="kitchen" onclick="go('kitchen')">👨‍🍳 Kitchen</button>
+<button class="tab" data-p="admin" onclick="go('admin')">📊 Admin</button>
+<button class="tab" data-p="account" onclick="go('account')">👤 Account</button>
+</div></header>
+
+<div id="tableBanner" class="banner">🪑 <b id="tableText">You are on Table 4</b> — Scan = Menu + Order to your table. No queue.</div>
+
+<!-- HOME -->
+<div id="home" class="page on">
+<section class="hero"><div class="heroL"><span style="background:#FF6B00;padding:7px 12px;border-radius:999px;font-size:12px;font-weight:800">⭐ #1 LOCAL FOOD IN ENUGU</span>
+<h2 style="margin-top:14px">Real Enugu<br><i>Food.</i> Hot.<br>Home Delivered.</h2>
+<p>Ofe Oha, Abacha, Okpa, Nkwobi, Isi Ewu, BBQ Catfish & Chicken — cooked like mama's kitchen, packaged like 5-star restaurant.</p>
+<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn bO" onclick="go('menu')">Order Now →</button><button class="btn bW" onclick="go('booking')">Book Birthday / Event</button><button class="btn bG" onclick="go('track')">Track Order</button></div>
+<div class="badges"><span>✅ Pay on Delivery</span><span>💬 WhatsApp Order</span><span>📦 Smart Packaging</span><span>⚡ 25-45 Mins</span><span>🪑 Table Order</span></div></div>
+<div class="heroR"><img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=900&q=80"><div class="float"><div><small>🔥 TODAY'S SPECIAL</small><br><b>BBQ Catfish + Abacha</b><br><small>₦8,500 • Free Zobo Today</small></div><button class="add" onclick="add(11)">Add +</button></div></div></section>
+
+<div style="background:#16100B;color:#fff;border-radius:20px;padding:16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px"><div><b>🎁 PROMO: ZION10 = 10% OFF</b><br><small>Use code ZION10 at checkout • Min ₦10,000 • Loyalty: 1 point per ₦100</small></div><button class="btn bGold" onclick="applyPromo('ZION10')">Apply ZION10</button></div>
+
+<div class="stats"><div class="stat"><b>4.9 ⭐</b><br><small>2,341 Reviews</small></div><div class="stat"><b>32 mins</b><br><small>Avg Delivery</small></div><div class="stat"><b>12,400+</b><br><small>Orders Delivered</small></div><div class="stat"><b>100%</b><br><small>Enugu Ingredients</small></div></div>
+
+<div class="search"><input id="search" oninput="render()" placeholder="🔍 Search Ofe Oha, Abacha, Okpa, Nkwobi, BBQ..."><button class="btn bO" onclick="render()">Search</button></div>
+<div class="chips" id="chips"></div>
+<h3 class="sec">🔥 Popular Today</h3><p class="sub">Tap food to see detail + customise. Tap + to add fast.</p>
+<div class="grid" id="homeGrid"></div>
+<div class="two" style="margin-top:18px">
+<div class="box"><h4>⭐ Reviews & Ratings</h4><div id="reviews"></div><div style="display:flex;gap:6px;margin-top:10px"><select id="revFood"><option value="Ofe Oha">Ofe Oha</option><option value="BBQ Catfish">BBQ Catfish</option><option value="Nkwobi">Nkwobi</option></select><select id="revStar"><option>5 ⭐</option><option>4 ⭐</option><option>3 ⭐</option></select></div><input id="revText" placeholder="Write your review..."><button class="btn bO" onclick="addReview()">Post Review</button></div>
+<div class="box"><h4>📦 Zion Smart Packaging</h4><p>No spill. No cold food. Sealed, labelled, hot.</p><div class="pack"><div><b>♨️</b><br><small>Heat-Sealed<br>Soup Packs</small></div><div><b>🌿</b><br><small>Banana Leaf<br>Fresh Wrap</small></div><div><b>🏷️</b><br><small>Name + Order<br>Label</small></div></div><div style="background:#FFF7ED;border-radius:14px;padding:12px;margin-top:12px;font-size:13px;line-height:1.6">📦 <b>ZION RESTO PACK</b><br>Order #ZR-2481 • Nkwobi • Hot • Handle With Love<br>Thank you for eating with Zion ❤️</div></div>
+</div>
+</div>
+
+<!-- MENU PAGE -->
+<div id="menu" class="page">
+<h3 class="sec">🍲 Zion Resto — Full Menu Page</h3><p class="sub">This is the page customers see when they scan QR / Barcode. No app needed. Share: <b>zionresto.com/menu</b></p>
+<div class="search"><input id="search2" oninput="render()" placeholder="🔍 Search menu..."><button class="btn bO" onclick="render()">Search</button></div>
+<div class="chips" id="chips2"></div>
+<div class="grid" id="menuGrid"></div>
+<div class="box" style="margin-top:16px"><h4>💡 How Table Order Works</h4><p>1. Customer scans QR → 2. Sees this menu → 3. Picks food → 4. Sends order with Table No → 5. Kitchen cooks + waiter brings am.</p></div>
+</div>
+
+<!-- TRACK -->
+<div id="track" class="page">
+<h3 class="sec">📦 Track Your Order</h3>
+<div class="two"><div class="dark"><h4>Enter Order Number</h4><p style="color:#ccc;font-size:13px">Example: ZR-2481</p>
+<input id="trackInput" placeholder="e.g ZR-2481" value="ZR-2481"><button class="btn bO" style="width:100%" onclick="track()">Track Now</button>
+<div class="steps" id="steps"><div class="step on"><b>✅</b>Received</div><div class="step on"><b>🍳</b>Cooking</div><div class="step"><b>🛵</b>On The Way</div><div class="step"><b>🏠</b>Delivered</div></div>
+<p id="trackResult" style="margin-top:12px;font-size:13px;color:#FFD">⏱ Your Nkwobi + BBQ Catfish is cooking. Rider leaves in 12 mins. ETA: 32 mins.</p>
+<div style="background:#ffffff12;border-radius:14px;padding:12px;margin-top:10px;font-size:13px;line-height:1.7"><b>🛵 Rider:</b> Chinedu • 0803-XXX-XXXX • Bike: ENU-482<br><b>📍 Live:</b> Independence Layout → New Haven<br><b>⏱ ETA:</b> <span id="eta">32 mins</span> • <b>Order:</b> <span id="trackOrderNo">ZR-2481</span></div>
+</div>
+<div class="box"><h4>📞 Need Help?</h4><p>Call / WhatsApp Zion Resto</p><button class="btn bG" style="width:100%;margin:8px 0" onclick="window.open('https://wa.me/2347000000000','_blank')">💬 Chat on WhatsApp</button><button class="btn bD" style="width:100%" onclick="alert('Calling Zion Resto... +234 700 000 0000')">📞 Call Restaurant</button><p style="font-size:12px;margin-top:10px">If food delay pass 50 mins, you get FREE Zobo + 10% off next order.</p></div></div>
+<h3 class="sec">📜 My Order History</h3><div id="history"></div>
+</div>
+
+<!-- BOOKING -->
+<div id="booking" class="page">
+<h3 class="sec">🎂 Birthday, Event & Outdoor Catering</h3><p class="sub">Fill am — e go send straight to WhatsApp + generate Booking Ref.</p>
+<div class="two"><div class="box"><h4>Book Your Event</h4>
+<input id="evName" placeholder="Your Name"><input id="evPhone" placeholder="Phone / WhatsApp">
+<select id="evType"><option>Birthday Party</option><option>Traditional Wedding</option><option>Introduction Ceremony</option><option>Corporate Event</option><option>Family Celebration</option><option>Outdoor Catering</option><option>Bulk Food Order</option><option>Custom Cake / Confectionery</option><option>BBQ / Grill Package</option></select>
+<input type="date" id="evDate"><input id="evVenue" placeholder="Venue / Address"><input type="number" id="evGuests" placeholder="Guests e.g 100"><input type="number" id="evBudget" placeholder="Budget e.g 350000">
+<textarea id="evNote" placeholder="Food? e.g Ofe Oha for 100, BBQ Chicken 50, Abacha, Small Chops..."></textarea>
+<button class="btn bO" style="width:100%" onclick="book()">Send Booking to WhatsApp →</button><div id="bookingList" style="margin-top:12px"></div></div>
+<div class="box"><h4>🎉 Event Packages</h4>
+<div style="display:grid;gap:10px;margin-top:10px">
+<div style="background:#FFF7ED;padding:14px;border-radius:14px"><b>🥉 SMALL — ₦150,000</b><br><small>50 guests • 2 Soups + Rice + Small Chops</small><br><button class="btn bO" style="padding:8px 12px;margin-top:8px" onclick="pickPackage('SMALL - ₦150,000')">Choose</button></div>
+<div style="background:#FFF7ED;padding:14px;border-radius:14px"><b>🥈 CLASSIC — ₦350,000</b><br><small>120 guests • 3 Soups + BBQ + Abacha + Drinks</small><br><button class="btn bO" style="padding:8px 12px;margin-top:8px" onclick="pickPackage('CLASSIC - ₦350,000')">Choose</button></div>
+<div style="background:#FFEAD5;padding:14px;border-radius:14px;border:2px solid #FF6B00"><b>🥇 ROYAL ZION — ₦750,000</b><br><small>300 guests • Full Buffet + Live BBQ + Servers</small><br><button class="btn bO" style="padding:8px 12px;margin-top:8px" onclick="pickPackage('ROYAL ZION - ₦750,000')">Choose</button></div>
+</div></div></div>
+</div>
+
+<!-- QR -->
+<div id="qr" class="page">
+<h3 class="sec">📷 QR / Barcode Menu — Tables, Flyers & Packaging</h3>
+<div class="two"><div class="qrBox"><h4>Scan To See Menu</h4><p style="color:#666;font-size:13px">Print this on tables, flyers & packs.</p><div class="qr">📷</div><b id="qrLink">ZIONRESTO.COM/MENU?TABLE=4</b><p style="font-size:13px;margin:8px 0">Add <b>?table=4</b> to link to test table mode.</p>
+<button class="btn bO" onclick="scan(4)">Simulate Scan — Table 4</button><button class="btn bW" style="border:1px solid #ddd;margin-top:8px" onclick="scan(7)">Simulate Scan — Table 7</button><button class="btn bG" style="margin-top:8px" onclick="copyLink()">Copy Menu Link</button></div>
+<div class="box"><h4>🪑 Tables in Zion Resto</h4><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px" id="tables"></div><p style="font-size:13px;margin-top:12px">Each table get its own QR. Kitchen sees: <b>Table 4 — 2x Ofe Oha, 1x Nkwobi</b>.</p><button class="btn bD" style="margin-top:10px" onclick="addTable()">+ Add New Table</button></div></div>
+</div>
+
+<!-- KITCHEN -->
+<div id="kitchen" class="page">
+<h3 class="sec">👨‍🍳 Kitchen Display System — Live</h3><p class="sub">Auto-refreshes. Delivery / Pickup / Dine-in separated. Click to move order.</p>
+<div style="display:flex;gap:8px;margin-bottom:12px"><button class="btn bD" onclick="filterK('All')">All</button><button class="btn bW" style="border:1px solid #ddd" onclick="filterK('delivery')">🚀 Delivery</button><button class="btn bW" style="border:1px solid #ddd" onclick="filterK('pickup')">🏃 Pickup</button><button class="btn bW" style="border:1px solid #ddd" onclick="filterK('dinein')">🪑 Dine-in</button></div>
+<div class="kitchen"><div class="kcol"><h5>🆕 NEW ORDERS</h5><div id="kNew"></div></div><div class="kcol"><h5>🍳 COOKING</h5><div id="kCook"></div></div><div class="kcol"><h5>🛵 READY / DELIVERY</h5><div id="kReady"></div></div></div>
+</div>
+
+<!-- ADMIN -->
+<div id="admin" class="page">
+<h3 class="sec">📊 Admin Dashboard — Zion Resto</h3><p class="sub">Demo Admin: No password needed for demo. In live PHP, this page requires Admin login + Role.</p>
+<div class="adminStats"><div class="stat"><b id="aRev">₦412,500</b><br><small>Today Revenue</small></div><div class="stat"><b id="aOrd">47</b><br><small>Orders Today</small></div><div class="stat"><b id="aCust">1,240</b><br><small>Customers</small></div><div class="stat"><b>4.9 ⭐</b><br><small>Avg Rating</small></div></div>
+<div class="two" style="margin-top:14px">
+<div class="box"><h4>📈 Sales — Daily / Weekly / Monthly</h4><p>Today: <b>₦412,500</b> • This Week: <b>₦2,890,000</b> • This Month: <b>₦11,450,000</b></p><div style="height:90px;background:linear-gradient(90deg,#FF6B00 20%,#FFB800 45%,#0F7A44 70%,#FF6B00 100%);border-radius:14px;display:flex;align-items:end;justify-content:space-around;padding:10px;color:#fff;font-weight:800"><span>Mon<br>₦380k</span><span>Tue<br>₦420k</span><span>Wed<br>₦390k</span><span>Thu<br>₦460k</span><span>Fri<br>₦520k</span><span>Sat<br>₦610k</span><span>Sun<br>₦580k</span></div><button class="btn bD" style="margin-top:12px" onclick="downloadReport()">⬇ Download Sales Report (CSV)</button></div>
+<div class="box"><h4>⚙️ Settings — Hours, Zones, Fees</h4><label>Opening Hours</label><input id="setHours" value="8am - 11pm"><label>Delivery Base Fee</label><input id="setFee" value="1500"><label>Delivery Zones</label><select><option>Independence Layout - ₦1,500</option><option>New Haven - ₦1,500</option><option>Trans-Ekulu - ₦2,000</option><option>Uwani / Achara Layout - ₦2,000</option><option>Emene / Abakpa - ₦2,500</option><option>Nsukka Road - ₦3,000</option></select><button class="btn bG" style="width:100%;margin-top:8px" onclick="saveSettings()">Save Settings</button></div>
+</div>
+
+<h3 class="sec">🍲 Menu Management</h3>
+<div class="box"><div style="display:flex;gap:8px;flex-wrap:wrap"><input id="newFoodName" placeholder="New Food Name e.g Ofe Owerri" style="flex:1"><input id="newFoodPrice" type="number" placeholder="Price" style="width:140px"><button class="btn bO" onclick="addFood()">+ Add Food</button></div><div id="adminMenu" style="margin-top:12px"></div></div>
+
+<h3 class="sec">📦 Stock & Ingredients</h3>
+<div class="box"><table><tr><th>Ingredient</th><th>Qty</th><th>Status</th></tr><tr><td>Catfish</td><td>24 kg</td><td><span class="pill green">In Stock</span></td></tr><tr><td>Oha Leaves</td><td>8 bundles</td><td><span class="pill orange">Low</span></td></tr><tr><td>Goat Meat</td><td>15 kg</td><td><span class="pill green">In Stock</span></td></tr><tr><td>Palm Oil</td><td>3 litres</td><td><span class="pill red">Critical</span></td></tr></table></div>
+
+<h3 class="sec">🎁 Discounts & Loyalty</h3>
+<div class="box"><p><b>ZION10</b> — 10% off • <b>ENUGU20</b> — 20% off ₦20k+ • <b>WELCOME</b> — Free Zobo</p><input id="newCode" placeholder="New Code e.g CHRISTMAS25"><button class="btn bO" style="margin-top:8px" onclick="addCode()">Create Code</button><div id="codeList"></div></div>
+
+<h3 class="sec">👥 Customers</h3>
+<div class="box"><table><tr><th>Name</th><th>Phone</th><th>Orders</th><th>Loyalty</th></tr><tr><td>Adaeze O.</td><td>0803-XXX-1122</td><td>24</td><td>1,240 pts</td></tr><tr><td>Obinna E.</td><td>0806-XXX-3344</td><td>18</td><td>980 pts</td></tr><tr><td>Chiamaka N.</td><td>0813-XXX-5566</td><td>12</td><td>640 pts</td></tr></table></div>
+</div>
+
+<!-- ACCOUNT -->
+<div id="account" class="page">
+<h3 class="sec">👤 My Account</h3>
+<div class="two"><div class="box"><h4>Register / Login (Demo - Saved in Browser)</h4><input id="uName" placeholder="Full Name"><input id="uPhone" placeholder="Phone"><input id="uEmail" placeholder="Email"><input id="uPass" type="password" placeholder="Password"><button class="btn bO" style="width:100%" onclick="register()">Create Account</button><button class="btn bW" style="width:100%;border:1px solid #ddd;margin-top:8px" onclick="login()">Login</button><p id="authMsg" style="font-size:13px;margin-top:8px"></p><p style="font-size:12px;color:#888">Live PHP: Password is hashed with Argon2ID + CSRF + Session. Demo here uses localStorage.</p></div>
+<div class="box"><h4>🎁 My Loyalty</h4><p>Points: <b id="loyaltyPts">0 pts</b> • Every ₦100 = 1 point • 500 pts = Free Zobo • 1000 pts = Free Small Chops</p><div style="background:#eee;border-radius:999px;height:12px;overflow:hidden;margin:10px 0"><div id="loyaltyBar" style="width:20%;height:100%;background:#FF6B00"></div></div><button class="btn bGold" onclick="redeem()">Redeem 500 pts — Free Zobo</button><h4 style="margin-top:16px">Guest Checkout</h4><p>No account? You fit checkout as Guest. Just put name + phone at checkout.</p><button class="btn bD" onclick="go('menu')">Continue as Guest →</button></div></div>
+</div>
+
+</div><!-- /wrap -->
+
+<div class="bar" onclick="openCart()"><span>🛒 <b id="cartTotal">₦0</b> • <span id="cartCount2">0 items</span></span><button>View Cart →</button></div>
+
+<!-- CART MODAL -->
+<div class="modal" id="cartModal"><div class="sheet">
+<div style="display:flex;justify-content:space-between"><h3>Your Order</h3><button onclick="closeCart()" style="background:#eee;padding:8px 12px;border-radius:999px">✕</button></div>
+<div id="cartItems"></div>
+<div style="margin-top:12px"><label><input type="radio" name="mode" value="delivery" checked onchange="upd()"> 🚀 Delivery</label><br><label><input type="radio" name="mode" value="pickup" onchange="upd()"> 🏃 Pickup</label><br><label><input type="radio" name="mode" value="dinein" onchange="upd()"> 🪑 Dine-In / Table</label></div>
+<input id="custName" placeholder="Your Name" style="width:100%;padding:12px;border-radius:12px;border:1px solid #ddd;margin:10px 0">
+<input id="custAddr" placeholder="Delivery Address / Table No." style="width:100%;padding:12px;border-radius:12px;border:1px solid #ddd">
+<input id="custPhone" placeholder="Phone / WhatsApp" style="width:100%;padding:12px;border-radius:12px;border:1px solid #ddd;margin:10px 0">
+<input id="custNotes" placeholder="Special Instructions e.g No pepper, extra meat" style="width:100%;padding:12px;border-radius:12px;border:1px solid #ddd">
+<select id="payMethod" style="width:100%;padding:12px;border-radius:12px;border:1px solid #ddd;margin-top:10px"><option value="Pay on Delivery">Pay on Delivery (Cash / Transfer)</option><option value="Paystack">Pay Now with Paystack (Card / Transfer)</option><option value="WhatsApp">Pay via WhatsApp</option></select>
+<div style="display:flex;gap:8px;margin-top:10px"><input id="promoInput" placeholder="Promo Code e.g ZION10" style="flex:1;padding:12px;border-radius:12px;border:1px solid #ddd"><button class="btn bD" onclick="applyPromo(document.getElementById('promoInput').value)">Apply</button></div><p id="promoMsg" style="font-size:12px;color:green"></p>
+<div class="tot"><span>Subtotal</span><span id="subT">₦0</span></div><div class="tot"><span>Delivery</span><span id="delT">₦1,500</span></div><div class="tot"><span>Discount</span><span id="discT">-₦0</span></div><div class="tot"><span>Packaging</span><span>Free</span></div><div class="tot total"><span>Total</span><span id="grandT">₦0</span></div>
+<button class="btn bG" style="width:100%;margin-top:12px;padding:16px" onclick="checkout()">✅ Send Order to WhatsApp + Get Order No.</button>
+<button class="btn bD" style="width:100%;margin-top:8px;padding:14px" onclick="paystackCheckout()">💳 Pay with Paystack (Demo)</button>
+<p style="text-align:center;font-size:12px;color:#888;margin-top:8px">Order No + Tracking generated instantly. Kitchen sees it immediately.</p>
+</div></div>
+
+<!-- DISH DETAIL MODAL -->
+<div class="modal" id="dishModal"><div class="sheet center" style="max-width:520px">
+<div style="display:flex;justify-content:space-between"><h3 id="dishName">Dish</h3><button onclick="closeDish()" style="background:#eee;padding:8px 12px;border-radius:999px">✕</button></div>
+<img id="dishImg" style="width:100%;height:220px;border-radius:16px;margin:12px 0">
+<p id="dishDesc" style="color:#666;line-height:1.6"></p>
+<p style="margin:10px 0"><b>Size:</b></p><div style="display:flex;gap:8px"><button class="btn bW" style="border:1px solid #ddd" onclick="setSize(1,'Regular')">Regular</button><button class="btn bW" style="border:1px solid #ddd" onclick="setSize(1.5,'Large +50%')">Large +50%</button><button class="btn bW" style="border:1px solid #ddd" onclick="setSize(2,'Family x2')">Family x2</button></div>
+<p style="margin:10px 0"><b>Customise:</b></p><label><input type="checkbox" id="cExtraMeat"> Extra Meat +₦1,500</label><br><label><input type="checkbox" id="cNoPepper"> No Pepper</label><br><label><input type="checkbox" id="cExtraPepper"> Extra Pepper</label>
+<div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px"><b id="dishPrice" style="font-size:22px">₦0</b><button class="btn bO" onclick="addFromDetail()">Add to Cart +</button></div>
+<div id="dishReviews" style="margin-top:14px"></div>
+</div></div>
+
+<footer><h2 style="font-family:Fraunces">ZION RESTO 🔥</h2><p style="margin:8px 0">Independence Layout, Enugu • Open Daily 8am–11pm</p><p><b>WhatsApp: +234 700 000 0000 • zionresto.com</b></p><p style="font-size:12px;color:#aaa;margin-top:10px">© 2026 Zion Resto — Taste Enugu, Taste Home. • PWA Ready • Paystack • WhatsApp Cloud API</p></footer>
+
+<script>
+const WA="2347000000000";
+let MENU=[
+{id:1,name:"Ofe Oha + Pounded Yam",cat:"Soups",price:6500,old:7500,desc:"Oha leaves, cocoyam, stockfish, assorted meat. Mama style.",img:"https://images.unsplash.com/photo-1547592180-85f173990554?w=600&q=80",tag:"BESTSELLER",avail:true},
+{id:2,name:"Ofe Nsala + Pounded Yam",cat:"Soups",price:6000,desc:"White soup, catfish, utazi, crayfish.",img:"https://images.unsplash.com/photo-1604908176997-125f25cc6f0d?w=600&q=80",tag:"🔥 HOT",avail:true},
+{id:3,name:"Ofe Onugbu + Akpu",cat:"Soups",price:5500,desc:"Real Enugu bitterleaf, ogiri, assorted meat.",img:"https://images.unsplash.com/photo-1585032226651-759b368d7246?w=600&q=80",tag:"ENUGU SPECIAL",avail:true},
+{id:4,name:"Ofe Egusi + Akpu",cat:"Soups",price:5500,desc:"Melon soup, ugu, stockfish & meat.",img:"https://images.unsplash.com/photo-1603360946369-dc9bb6258143?w=600&q=80",tag:"",avail:true},
+{id:5,name:"Ofe Akwu + White Rice",cat:"Soups",price:6000,desc:"Banga stew, fresh palm fruit, catfish.",img:"https://images.unsplash.com/photo-1512058564366-18510be2db2e?w=600&q=80",tag:"",avail:true},
+{id:6,name:"Ofe Afang + Eba",cat:"Soups",price:6000,desc:"Afang, waterleaf, periwinkle, stockfish.",img:"https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600&q=80",tag:"",avail:true},
+{id:7,name:"Ofe Ogbono + Eba",cat:"Soups",price:5500,desc:"Ogbono, ugu, assorted meat.",img:"https://images.unsplash.com/photo-1547592180-85f173990554?w=600&q=80",tag:"",avail:true},
+{id:8,name:"Ofe Okra + Garri",cat:"Soups",price:5000,desc:"Okra soup, ogbono mix, fish.",img:"https://images.unsplash.com/photo-1585032226651-759b368d7246?w=600&q=80",tag:"",avail:true},
+{id:9,name:"Abacha + Ugba",cat:"Enugu Traditional",price:4500,desc:"African salad, ugba, garden egg, fish, palm oil.",img:"https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600&q=80",tag:"ENUGU ICON",avail:true},
+{id:10,name:"Okpa - 2 Wraps",cat:"Enugu Traditional",price:3500,desc:"Bambara nut, palm oil, pepper. Steamed fresh.",img:"https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600&q=80",tag:"MORNING FAV",avail:true},
+{id:11,name:"Nkwobi - Full",cat:"Enugu Traditional",price:7000,desc:"Cow leg in spicy palm oil sauce, utazi.",img:"https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=600&q=80",tag:"🔥 HOT",avail:true},
+{id:12,name:"Isi Ewu - Full",cat:"Enugu Traditional",price:8500,desc:"Goat head, spicy sauce, ugba.",img:"https://images.unsplash.com/photo-1544025162-d76694265947?w=600&q=80",tag:"PREMIUM",avail:true},
+{id:13,name:"Pounded Yam",cat:"Swallows",price:1500,desc:"Soft pounded yam.",img:"https://images.unsplash.com/photo-1604908176997-125f25cc6f0d?w=600&q=80",tag:"",avail:true},
+{id:14,name:"Akpu / Fufu",cat:"Swallows",price:1200,desc:"Fresh akpu.",img:"https://images.unsplash.com/photo-1585032226651-759b368d7246?w=600&q=80",tag:"",avail:true},
+{id:15,name:"Garri / Eba",cat:"Swallows",price:1200,desc:"White / Yellow garri.",img:"https://images.unsplash.com/photo-1603360946369-dc9bb6258143?w=600&q=80",tag:"",avail:true},
+{id:16,name:"Party Jollof + Chicken",cat:"Rice & More",price:5500,desc:"Smoky party jollof, plantain.",img:"https://images.unsplash.com/photo-1512058564366-18510be2db2e?w=600&q=80",tag:"",avail:true},
+{id:17,name:"Fried Rice + Turkey",cat:"Rice & More",price:6000,desc:"Fried rice, turkey, salad.",img:"https://images.unsplash.com/photo-1603133872878-684f208fb84b?w=600&q=80",tag:"",avail:true},
+{id:18,name:"Native Rice + Chicken",cat:"Rice & More",price:6000,desc:"Palm oil native rice, scent leaf.",img:"https://images.unsplash.com/photo-1512058564366-18510be2db2e?w=600&q=80",tag:"ENUGU",avail:true},
+{id:19,name:"Ofada Rice + Ayamase",cat:"Rice & More",price:6500,desc:"Ofada, green pepper stew.",img:"https://images.unsplash.com/photo-1603360946369-dc9bb6258143?w=600&q=80",tag:"",avail:true},
+{id:20,name:"BBQ Catfish + Abacha",cat:"Grill & BBQ",price:8500,desc:"Charcoal catfish, pepper sauce.",img:"https://images.unsplash.com/photo-1533777857889-4be7c70b33f7?w=600&q=80",tag:"BESTSELLER",avail:true},
+{id:21,name:"BBQ Chicken Full + Chips",cat:"Grill & BBQ",price:12000,desc:"Smoky chicken, pepper sauce, coleslaw.",img:"https://images.unsplash.com/photo-1598103442097-8b74394b95c6?w=600&q=80",tag:"PARTY FAV",avail:true},
+{id:22,name:"Suya + Grilled Turkey",cat:"Grill & BBQ",price:7500,desc:"Beef suya, turkey, onions.",img:"https://images.unsplash.com/photo-1598103442097-8b74394b95c6?w=600&q=80",tag:"",avail:true},
+{id:23,name:"Birthday Cake 8-inch",cat:"Confectionery",price:25000,desc:"Vanilla / Chocolate, custom writing.",img:"https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=600&q=80",tag:"CUSTOM",avail:true},
+{id:24,name:"Cupcakes Box of 6",cat:"Confectionery",price:9000,desc:"Assorted flavours.",img:"https://images.unsplash.com/photo-1486427944299-d1955d23e34d?w=600&q=80",tag:"",avail:true},
+{id:25,name:"Small Chops Platter (4)",cat:"Snacks",price:15000,desc:"Samosa, spring roll, puff puff, chicken.",img:"https://images.unsplash.com/photo-1541014741259-de529411b96a?w=600&q=80",tag:"PARTY",avail:true},
+{id:26,name:"Meat Pie + Doughnut",cat:"Snacks",price:4000,desc:"Fresh baked meat pie + 2 doughnuts.",img:"https://images.unsplash.com/photo-1509440159596-0249088772ff?w=600&q=80",tag:"FRESH",avail:true},
+{id:27,name:"Puff Puff (10pcs) + Zobo",cat:"Snacks",price:3000,desc:"Soft puff puff + chilled zobo.",img:"https://images.unsplash.com/photo-1551024506-0bccd828d307?w=600&q=80",tag:"",avail:true},
+{id:28,name:"Chin Chin + Samosa",cat:"Snacks",price:3500,desc:"Crunchy chin chin + 4 samosas.",img:"https://images.unsplash.com/photo-1601050690597-df0568f70950?w=600&q=80",tag:"",avail:true},
+{id:29,name:"Zobo / Chapman / Juice",cat:"Drinks",price:2000,desc:"Chilled zobo, Chapman or fresh juice.",img:"https://images.unsplash.com/photo-1551024506-0bccd828d307?w=600&q=80",tag:"COLD",avail:true},
+];
+const CATS=["All","Enugu Traditional","Soups","Swallows","Rice & More","Grill & BBQ","Confectionery","Snacks","Drinks"];
+let cat="All",cart={},promo=0,promoCode="",currentDish=null,sizeMult=1,currentFilter="All";
+let orders=JSON.parse(localStorage.getItem('zion_orders')||'[]');
+let bookings=JSON.parse(localStorage.getItem('zion_bookings')||'[]');
+let reviewsList=[{food:"Ofe Oha",star:5,text:"Best Ofe Oha for Enugu! Taste like mama own. — Adaeze"},{food:"BBQ Catfish",star:5,text:"Catfish soft, pepper correct. Delivery 28 mins. — Obinna"},{food:"Nkwobi",star:4,text:"Nkwobi sweet, packaging no spill. — Chiamaka"}];
+let codes={ZION10:10,ENUGU20:20,WELCOME:5};
+let loyalty=parseInt(localStorage.getItem('zion_loyalty')||'120');
+const fmt=n=>"₦"+Math.round(n).toLocaleString();
+function go(p){document.querySelectorAll('.page').forEach(e=>e.classList.remove('on'));document.getElementById(p).classList.add('on');document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.p===p));window.scrollTo({top:0,behavior:'smooth'});if(p==='admin')renderAdmin();if(p==='track')renderHistory();if(p==='account')updateLoyalty()}
+function chips(id){document.getElementById(id).innerHTML=CATS.map(c=>`<button class="chip ${c===cat?'on':''}" onclick="setCat('${c}')">${c}</button>`).join('')}
+function setCat(c){cat=c;render()}
+function card(m){if(!m.avail) return `<div class="card" style="opacity:.6"><div class="im"><img src="${m.img}"><span>${m.cat}</span><em>OUT OF STOCK</em></div><div class="cb"><h4>${m.name}</h4><small>${m.desc}</small><div class="pr"><div class="price">${fmt(m.price)}</div><button class="add" style="background:#999">Sold Out</button></div></div></div>`;return `<div class="card"><div class="im" onclick="openDish(${m.id})"><img src="${m.img}"><span>${m.cat}</span>${m.tag?`<em>${m.tag}</em>`:''}</div><div class="cb" onclick="openDish(${m.id})"><h4>${m.name} ⭐ 4.9</h4><small>${m.desc}</small></div><div class="cb" style="padding-top:0"><div class="pr"><div class="price">${fmt(m.price)} ${m.old?`<s>${fmt(m.old)}</s>`:''}</div>${cart[m.id]?`<div class="qty"><button onclick="event.stopPropagation();chg(${m.id},-1)">-</button><b>${cart[m.id]}</b><button onclick="event.stopPropagation();chg(${m.id},1)">+</button></div>`:`<button class="add" onclick="event.stopPropagation();add(${m.id})">Add +</button>`}</div></div></div>`}
+function render(){chips('chips');chips('chips2');let q=(document.getElementById('search')?.value||document.getElementById('search2')?.value||"").toLowerCase();let list=MENU.filter(m=>(cat==="All"||m.cat===cat)&&(m.name+m.desc).toLowerCase().includes(q));document.getElementById('homeGrid').innerHTML=list.slice(0,6).map(card).join('');document.getElementById('menuGrid').innerHTML=list.map(card).join('')||"<p>No food found.</p>";upd();renderReviews();renderHistory();renderKitchen();renderAdminMenu()}
+function add(id){cart[id]=(cart[id]||0)+1;render()}function chg(id,d){cart[id]+=d;if(cart[id]<=0)delete cart[id];render()}
+function upd(){let c=0,t=0;for(let id in cart){let m=MENU.find(x=>x.id==id);c+=cart[id];t+=m.price*cart[id]}let mode=document.querySelector('input[name="mode"]:checked')?.value||'delivery';let del=mode==='delivery'?1500:0;if(t>=30000)del=0;let disc=t*promo/100;document.getElementById('cartCount2').innerText=c+" items";document.getElementById('cartTotal').innerText=fmt(t-disc+del);document.getElementById('subT').innerText=fmt(t);document.getElementById('delT').innerText=fmt(del);document.getElementById('discT').innerText="-"+fmt(disc);document.getElementById('grandT').innerText=fmt(t-disc+del)}
+function openCart(){let h="";for(let id in cart){let m=MENU.find(x=>x.id==id);h+=`<div class="line"><img src="${m.img}"><div style="flex:1"><b>${m.name}</b><br><small>${fmt(m.price)} x ${cart[id]}</small></div><b>${fmt(m.price*cart[id])}</b> <button onclick="chg(${id},-1)" style="background:#eee;padding:6px 10px;border-radius:999px">-</button></div>`}document.getElementById('cartItems').innerHTML=h||"<p>Cart empty. Add Ofe Oha first 😋</p>";upd();document.getElementById('cartModal').classList.add('open')}
+function closeCart(){document.getElementById('cartModal').classList.remove('open')}
+function openDish(id){currentDish=MENU.find(m=>m.id==id);sizeMult=1;document.getElementById('dishName').innerText=currentDish.name;document.getElementById('dishImg').src=currentDish.img;document.getElementById('dishDesc').innerText=currentDish.desc+" • Category: "+currentDish.cat+" • Rating 4.9 ⭐ (214 reviews) • Prep: 20-30 mins • Allergens: Ask staff";document.getElementById('dishPrice').innerText=fmt(currentDish.price);document.getElementById('dishReviews').innerHTML=reviewsList.filter(r=>currentDish.name.includes(r.food)||r.food.includes(currentDish.name.split(' ')[0])).map(r=>`<div class="review"><b>${r.food} • ${'⭐'.repeat(r.star)}</b><br>${r.text}</div>`).join('')||"<p style='font-size:13px;color:#888'>No reviews yet. Be first!</p>";document.getElementById('dishModal').classList.add('open')}
+function closeDish(){document.getElementById('dishModal').classList.remove('open')}
+function setSize(m,label){sizeMult=m;let extra=document.getElementById('cExtraMeat').checked?1500:0;document.getElementById('dishPrice').innerText=fmt(currentDish.price*m+extra)+" • "+label}
+function addFromDetail(){let extra=document.getElementById('cExtraMeat').checked?1500:0;let key=currentDish.id;cart[key]=(cart[key]||0)+1;closeDish();render();alert(`Added ${currentDish.name} • Size x${sizeMult} ${extra?'• Extra Meat':''}`)}
+function applyPromo(code){code=(code||'').toUpperCase().trim();if(codes[code]){promo=codes[code];promoCode=code;document.getElementById('promoMsg').innerText=`✅ ${code} applied: ${promo}% off!`;upd()}else{document.getElementById('promoMsg').innerText="❌ Invalid code. Try ZION10";}render()}
+function checkout(){if(!Object.keys(cart).length){alert("Cart empty!");return}let no="ZR-"+Math.floor(1000+Math.random()*9000);let mode=document.querySelector('input[name="mode"]:checked').value;let name=document.getElementById('custName').value||"Guest";let addr=document.getElementById('custAddr').value||"Pickup";let phone=document.getElementById('custPhone').value||"";let pay=document.getElementById('payMethod').value;let notes=document.getElementById('custNotes').value;let items=[],total=0;for(let id in cart){let m=MENU.find(x=>x.id==id);items.push({name:m.name,qty:cart[id],price:m.price});total+=m.price*cart[id]}let del=mode==='delivery'?1500:0;if(total>=30000)del=0;let disc=total*promo/100;let grand=total+del-disc;let order={no,name,phone,addr,mode,pay,notes,items,total:grand,status:'received',date:new Date().toLocaleString(),table:addr.includes('Table')?addr:''};orders.unshift(order);localStorage.setItem('zion_orders',JSON.stringify(orders));loyalty+=Math.floor(grand/100);localStorage.setItem('zion_loyalty',loyalty);let msg=`🔥 NEW ORDER - ZION RESTO%0AOrder No: ${no}%0AName: ${name}%0AType: ${mode}%0AAddress/Table: ${addr}%0APhone: ${phone}%0APayment: ${pay}%0ANotes: ${notes}%0A%0A`+items.map(i=>`• ${i.name} x${i.qty} - ${fmt(i.price*i.qty)}`).join('%0A')+`%0A%0ATotal: ${fmt(grand)}%0A%0ATrack: zionresto.com/track?order=${no}`;cart={};promo=0;closeCart();alert(`✅ Order ${no} created! +${Math.floor(grand/100)} loyalty points. Sending to WhatsApp.`);window.open(`https://wa.me/${WA}?text=${msg}`,'_blank');document.getElementById('trackInput').value=no;document.getElementById('trackOrderNo').innerText=no;renderKitchen();renderHistory();go('track')}
+function paystackCheckout(){if(!Object.keys(cart).length){alert("Cart empty!");return}let total=0;for(let id in cart) total+=MENU.find(x=>x.id==id).price*cart[id];alert(`💳 PAYSTACK DEMO\nAmount: ${fmt(total)}\nTest Card: 4084 0840 8408 4081\nExpiry: 12/30 • CVV: 408\nIn LIVE PHP: This opens Paystack Inline with your pk_live_ key and verifies with sk_live_ on server.`);checkout()}
+function track(){let no=document.getElementById('trackInput').value||"ZR-2481";let o=orders.find(x=>x.no===no);let s=["Order received ✅ Kitchen don start.","Food dey cook now 🍳 Rider dey wait.","Rider don carry your food 🛵 E dey road.","Delivered 🏠 Enjoy! Thank you."];let i=o?['received','preparing','ready','on_delivery','delivered'].indexOf(o.status):Math.floor(Math.random()*4);if(i<0)i=1;document.getElementById('trackResult').innerText=`Order ${no}: ${s[Math.min(i,3)]} • ETA 25-40 mins • ${o?o.items.map(x=>x.name+' x'+x.qty).join(', '):'Nkwobi + BBQ Catfish'}`;document.getElementById('trackOrderNo').innerText=no;document.getElementById('eta').innerText=(20+Math.floor(Math.random()*20))+" mins";document.querySelectorAll('.step').forEach((el,idx)=>el.classList.toggle('on',idx<=i))}
+function renderHistory(){document.getElementById('history').innerHTML=orders.slice(0,5).map(o=>`<div class="orderRow"><div style="flex:1"><b>${o.no}</b> • ${o.mode} • ${o.date}<br><small>${o.items.map(x=>x.name+' x'+x.qty).join(', ')} • ${fmt(o.total)}</small></div><span class="pill orange">${o.status}</span><button class="btn bD" style="padding:8px 12px" onclick="document.getElementById('trackInput').value='${o.no}';track();go('track')">Track</button></div>`).join('')||"<p>No orders yet. Order Ofe Oha now!</p>"}
+function book(){let n=document.getElementById('evName').value,p=document.getElementById('evPhone').value,t=document.getElementById('evType').value,d=document.getElementById('evDate').value,v=document.getElementById('evVenue').value,g=document.getElementById('evGuests').value,b=document.getElementById('evBudget').value,note=document.getElementById('evNote').value;let ref="ZB-"+Math.floor(1000+Math.random()*9000);bookings.unshift({ref,n,t,d,g,b});localStorage.setItem('zion_bookings',JSON.stringify(bookings));window.open(`https://wa.me/${WA}?text=${encodeURIComponent(`🎂 BOOKING ${ref} - ZION RESTO\nName: ${n}\nPhone: ${p}\nEvent: ${t}\nDate: ${d}\nVenue: ${v}\nGuests: ${g}\nBudget: ₦${b}\nFood: ${note}`)}`,'_blank');alert(`✅ Booking ${ref} created! Sent to WhatsApp.`);document.getElementById('bookingList').innerHTML=bookings.map(x=>`<div style="background:#FFF7ED;padding:10px;border-radius:12px;margin-top:8px"><b>${x.ref}</b> — ${x.t} • ${x.d} • ${x.g} guests • ₦${x.b} • <span class="pill orange">Pending</span></div>`).join('')}
+function pickPackage(pkg){document.getElementById('evNote').value=pkg+" Package — ";alert(`Package ${pkg} selected. Fill date + guests to book.`)}
+function scan(t){document.getElementById('tableBanner').classList.add('show');document.getElementById('tableText').innerText=`You are ordering from Table ${t} — Zion Resto (Scanned)`;document.getElementById('custAddr').value=`Table ${t} - Zion Resto`;document.getElementById('qrLink').innerText=`ZIONRESTO.COM/MENU?TABLE=${t}`;alert(`📷 Scanned! You are now on Table ${t} Menu. Add more items anytime — e go join same order.`);go('menu')}
+function copyLink(){navigator.clipboard?.writeText("https://zionresto.com/menu?table=4");alert("Copied: zionresto.com/menu?table=4")}
+function addTable(){let n=document.querySelectorAll('#tables button').length+1;document.getElementById('tables').innerHTML+=`<button class="btn bW" style="border:1px solid #ddd" onclick="scan(${n})">Table ${n}<br><small>📷 QR</small></button>`;alert(`Table ${n} created. QR: zionresto.com/menu?table=${n}`)}
+function filterK(f){currentFilter=f;renderKitchen()}
+function renderKitchen(){
+let seed=[{no:"ZR-2481",name:"Adaeze",mode:"dinein",table:"Table 4",items:"2x Ofe Oha, 1x Nkwobi",status:"new"},{no:"ZR-2482",name:"Obinna",mode:"delivery",table:"New Haven",items:"1x BBQ Catfish + Abacha",status:"new"},{no:"ZR-2479",name:"Chiamaka",mode:"pickup",table:"Pickup",items:"1x Ofe Nsala, 1x Okpa",status:"cooking"},{no:"ZR-2475",name:"Emeka",mode:"delivery",table:"Independence",items:"1x BBQ Chicken Full",status:"ready"}];
+let live=orders.filter(o=>o.status!=='delivered').map(o=>({no:o.no,name:o.name,mode:o.mode,table:o.addr||o.mode,items:o.items.map(i=>i.qty+'x '+i.name).join(', '),status:o.status==='received'?'new':o.status==='preparing'?'cooking':'ready'}));
+let all=[...live,...seed];
+let filtered=all.filter(x=>currentFilter==='All'||x.mode===currentFilter);
+let mk=(list,btn,fn)=>list.map(o=>`<div class="kcard"><b>${o.no} — ${o.name}</b><br><small>${o.items}</small><br><span class="pill ${o.mode==='dinein'?'orange':o.mode==='delivery'?'green':'grey'}">${o.mode.toUpperCase()} • ${o.table}</span><br><button class="btn bO" style="padding:8px 12px;margin-top:8px" onclick="${fn}('${o.no}')">${btn}</button><button class="btn bW" style="border:1px solid #ddd;padding:8px 12px;margin-top:8px" onclick="alert('Added extra item to ${o.no} — customer can add without new order')">+ Add Item</button></div>`).join('');
+document.getElementById('kNew').innerHTML=mk(filtered.filter(x=>x.status==='new'),"Start Cooking →","moveKitchen");
+document.getElementById('kCook').innerHTML=mk(filtered.filter(x=>x.status==='cooking'),"Mark Ready →","moveKitchen2");
+document.getElementById('kReady').innerHTML=mk(filtered.filter(x=>x.status==='ready'),"Mark Delivered / Completed →","moveKitchen3");
+}
+function moveKitchen(no){let o=orders.find(x=>x.no===no);if(o){o.status='preparing';localStorage.setItem('zion_orders',JSON.stringify(orders))}alert(`${no} → Cooking. Customer tracking updated!`);renderKitchen();renderHistory()}
+function moveKitchen2(no){let o=orders.find(x=>x.no===no);if(o){o.status='ready';localStorage.setItem('zion_orders',JSON.stringify(orders))}alert(`${no} → Ready. Customer tracking updated!`);renderKitchen();renderHistory()}
+function moveKitchen3(no){let o=orders.find(x=>x.no===no);if(o){o.status='delivered';localStorage.setItem('zion_orders',JSON.stringify(orders))}alert(`${no} → Delivered / Completed!`);renderKitchen();renderHistory()}
+function renderAdmin(){let rev=orders.reduce((s,o)=>s+o.total,0);document.getElementById('aRev').innerText=fmt(412500+rev);document.getElementById('aOrd').innerText=47+orders.length}
+function renderAdminMenu(){document.getElementById('adminMenu').innerHTML=MENU.slice(0,8).map(m=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:10px;border-bottom:1px solid #eee"><span><b>${m.name}</b> — ${fmt(m.price)} • ${m.cat}</span><span><button class="btn bW" style="border:1px solid #ddd;padding:8px 12px" onclick="toggleStock(${m.id})">${m.avail?'✅ In Stock':'❌ Out of Stock'}</button><button class="btn bD" style="padding:8px 12px" onclick="editFood(${m.id})">Edit</button></span></div>`).join('')}
+function toggleStock(id){let m=MENU.find(x=>x.id==id);m.avail=!m.avail;render();alert(`${m.name} is now ${m.avail?'IN STOCK':'OUT OF STOCK'}`)}
+function editFood(id){let m=MENU.find(x=>x.id==id);let p=prompt(`New price for ${m.name}`,m.price);if(p){m.price=parseInt(p);render();alert("Price updated!")}}
+function addFood(){let n=document.getElementById('newFoodName').value,p=parseInt(document.getElementById('newFoodPrice').value||0);if(!n||!p){alert("Put name + price");return}MENU.push({id:MENU.length+1,name:n,cat:"Enugu Traditional",price:p,desc:"New Zion dish.",img:"https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600&q=80",tag:"NEW",avail:true});render();alert(`${n} added to menu!`)}
+function downloadReport(){let csv="Order,Customer,Type,Total,Status\n"+orders.map(o=>`${o.no},${o.name},${o.mode},${o.total},${o.status}`).join("\n");let blob=new Blob([csv],{type:'text/csv'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='zion-sales-report.csv';a.click();alert("Sales report downloaded as CSV!")}
+function saveSettings(){alert(`Saved! Hours: ${document.getElementById('setHours').value} • Delivery Fee: ₦${document.getElementById('setFee').value}`)}
+function addCode(){let c=document.getElementById('newCode').value.toUpperCase();if(!c){alert("Put code");return}codes[c]=15;document.getElementById('codeList').innerHTML+=`<p>✅ ${c} — 15% off created</p>`;alert(`Code ${c} created!`)}
+function register(){let n=document.getElementById('uName').value;if(!n){alert("Put name");return}localStorage.setItem('zion_user',JSON.stringify({name:n,phone:document.getElementById('uPhone').value,email:document.getElementById('uEmail').value}));document.getElementById('authMsg').innerText=`✅ Welcome ${n}! Account created. You are logged in. (Demo: localStorage. Live: Argon2ID hash + Session)`;updateLoyalty()}
+function login(){let u=JSON.parse(localStorage.getItem('zion_user')||'null');document.getElementById('authMsg').innerText=u?`✅ Welcome back ${u.name}!`:"❌ No account found. Register first."}
+function updateLoyalty(){document.getElementById('loyaltyPts').innerText=loyalty+" pts";document.getElementById('loyaltyBar').style.width=Math.min(loyalty/20,100)+"%"}
+function redeem(){if(loyalty>=500){loyalty-=500;localStorage.setItem('zion_loyalty',loyalty);updateLoyalty();alert("✅ Redeemed! Free Zobo added to next order. Show this to cashier.");}else alert(`You need 500 pts. You have ${loyalty} pts. Order more!`)}
+function addReview(){let f=document.getElementById('revFood').value,s=document.getElementById('revStar').value,t=document.getElementById('revText').value;if(!t){alert("Write review");return}reviewsList.unshift({food:f,star:parseInt(s),text:t+" — You"});renderReviews();alert("Review posted! Thank you.")}
+function renderReviews(){document.getElementById('reviews').innerHTML=reviewsList.slice(0,3).map(r=>`<div class="review"><b>${r.food} • ${'⭐'.repeat(r.star)}</b><br>${r.text}</div>`).join('')}
+document.getElementById('tables').innerHTML=Array.from({length:12},(_,i)=>`<button class="btn bW" style="border:1px solid #ddd" onclick="scan(${i+1})">Table ${i+1}<br><small>📷 QR</small></button>`).join('');
+const p=new URLSearchParams(location.search);if(p.get('table')){document.getElementById('tableBanner').classList.add('show');document.getElementById('tableText').innerText=`You are ordering from Table ${p.get('table')} — Zion Resto`;document.getElementById('custAddr').value=`Table ${p.get('table')} - Zion Resto`;go('menu')}
+render();updateLoyalty();
+</script></body></html>
