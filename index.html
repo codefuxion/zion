@@ -43,20 +43,137 @@ footer{background:#19130f;color:#fff;margin-top:34px;padding:30px 14px;text-alig
 @media(max-width:1050px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.tabs{gap:3px}.tab{padding:9px 10px}}
 @media(max-width:760px){.wrap{padding:0 15px}.top{font-size:10px;padding:8px 14px}.top span:last-child{display:none}header{top:29px;display:block;padding:10px 0}.logo{margin-bottom:10px}.logo h1{font-size:23px}.lm{width:43px;height:43px;font-size:23px}.tabs{justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap;padding-bottom:4px;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}.tab{flex:0 0 auto}.hero{grid-template-columns:1fr;margin:14px 0}.heroL{border-radius:23px;padding:25px}.heroL h2{font-size:42px}.heroR{min-height:260px;border-radius:23px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.two,.kitchen{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr);gap:9px}.stat{padding:13px}.stat b{font-size:19px}.adminStats{grid-template-columns:repeat(2,1fr)}h3.sec{font-size:27px}.search{gap:7px}.search input{padding:13px 14px}.search .btn{padding:12px 14px}.box{padding:16px}.modal{padding:0}.sheet{border-radius:23px 23px 0 0;max-height:94vh}.sheet.center{place-self:end center;border-radius:23px 23px 0 0}.card{border-radius:16px}.card .im{aspect-ratio:1.18/1}.cb{padding:10px}.cb h4{font-size:12px}.cb small{font-size:10px;line-height:1.4}.price{font-size:13px}.add{padding:8px 10px;font-size:10px}.qty{gap:5px}.qty button{width:25px;height:25px}.bar{bottom:10px;padding:8px 9px 8px 14px;gap:9px}.bar button{padding:10px 13px}.qrBox .btn{margin:5px 3px}.orderRow{align-items:flex-start}.orderRow .pill{margin-left:auto}}
 @media(max-width:380px){.wrap{padding:0 10px}.grid{gap:8px}.card .im{aspect-ratio:1/1}.cb{padding:8px}.cb h4{font-size:11px}.price{font-size:12px}.add{padding:7px 8px}.heroL h2{font-size:36px}.float{left:9px;right:9px;bottom:9px;padding:11px}}
+
+/* ===== Responsive navigation, cart and operations dashboard ===== */
+.siteHeader{display:block;padding:12px 0 10px}
+.headerMain{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.headerActions{display:flex;align-items:center;gap:9px}
+.headerCart{height:42px;min-width:48px;padding:0 13px;border-radius:14px;background:#fff;border:1px solid var(--line);font-weight:900;color:var(--ink);box-shadow:0 5px 14px #39200b0b}
+.headerCart span{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 5px;margin-left:4px;border-radius:99px;background:var(--orange);color:#fff;font-size:10px}
+.navToggle{display:none;width:44px;height:42px;border-radius:14px;background:#211a15;align-items:center;justify-content:center;flex-direction:column;gap:5px}
+.navToggle span{height:2px;width:18px;border-radius:2px;background:#fff;transition:.2s}
+.navToggle.active span:first-child{transform:translateY(7px) rotate(45deg)}
+.navToggle.active span:nth-child(2){opacity:0}
+.navToggle.active span:last-child{transform:translateY(-7px) rotate(-45deg)}
+.siteHeader .tabs{margin-top:12px;justify-content:flex-start;gap:6px}
+.siteHeader .tab{display:inline-flex;align-items:center;gap:7px}
+.siteHeader .tab span{font-size:12px}
+.bar{width:min(520px,calc(100% - 28px));justify-content:space-between}
+.bar>span{overflow:hidden;text-overflow:ellipsis;min-width:0}
+.modal{padding:16px;place-items:center}
+.sheet{max-width:620px;width:min(100%,620px);max-height:min(90dvh,900px);padding:22px;overflow:auto;overscroll-behavior:contain}
+#cartModal .sheet{display:flex;flex-direction:column}
+#cartItems{max-height:32vh;overflow:auto;padding-right:3px}
+.cartLine{display:grid;grid-template-columns:58px minmax(0,1fr) auto;gap:12px;align-items:center}
+.cartLine>img{width:58px;height:58px;object-fit:cover}
+.cartLineInfo{min-width:0;display:flex;flex-direction:column;gap:4px}
+.cartLineInfo>b{font-size:13px;overflow-wrap:anywhere}
+.cartLineInfo small{font-size:11px;color:var(--muted)}
+.cartLineTotal{font-size:13px;white-space:nowrap}
+.cartQty{display:flex;align-items:center;gap:9px;margin-top:2px}
+.cartQty button{width:27px;height:27px;border-radius:9px;background:#f3eee8;color:#211a15;font-weight:900}
+#cartModal .sheet>input,#cartModal .sheet>select{min-width:0;max-width:100%}
+#cartModal .sheet input,#cartModal .sheet select{font-size:14px}
+#cartModal .sheet>div[style*="display:flex;gap:8px"]{min-width:0}
+#cartModal .sheet>div[style*="display:flex;gap:8px"] input{min-width:0}
+#admin .box{min-width:0}
+#admin table{min-width:520px}
+#admin .box:has(table){overflow-x:auto;-webkit-overflow-scrolling:touch}
+#admin .adminStats .stat{min-width:0}
+.adminWelcome{display:flex;justify-content:space-between;align-items:center;gap:15px;background:linear-gradient(120deg,#201711,#51331f);color:#fff;padding:23px;border-radius:22px;margin:18px 0 10px}
+.adminWelcome h3{font-family:'Playfair Display',serif;font-size:clamp(25px,3vw,34px);margin:6px 0}
+.adminWelcome p{font-size:13px;color:#d9cabe;line-height:1.5}
+.adminEyebrow{font-size:9px;letter-spacing:2px;font-weight:900;color:#ffbd68}
+.liveDot{font-size:9px;letter-spacing:.7px;font-weight:900;color:#b8f2c9;background:#ffffff16;border:1px solid #ffffff22;padding:9px 11px;border-radius:999px;white-space:nowrap}
+.adminQuick{display:flex;gap:8px;overflow-x:auto;padding:5px 0 12px;scrollbar-width:none}
+.adminQuick::-webkit-scrollbar{display:none}
+.adminQuick button{white-space:nowrap;background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px 14px;font-size:11px;font-weight:900;color:#51473e}
+.adminQuick button:hover{background:#211a15;color:#fff}
+.adminNote{margin-bottom:8px}
+#admin .sec{scroll-margin-top:150px}
+#admin .box input,#admin .box select,#admin .box textarea{max-width:100%;min-width:0}
+#admin .box button{max-width:100%}
+#admin .two{align-items:stretch}
+#admin .two>.box{height:100%}
+#admin .kitchen{align-items:start}
+#admin .kcol{min-width:0}
+#admin .kcard{overflow-wrap:anywhere}
+#adminMenu{display:grid;gap:8px}
+#adminMenu>*{min-width:0}
+#admin .box>div[style*="display:flex"] input{min-width:0}
+#booking .box,#track .box,#qr .box,#account .box{min-width:0}
+#booking input,#booking select,#booking textarea,#track input,#qr input,#account input{max-width:100%;min-width:0}
+#booking .two,#account .two{align-items:start}
+#kitchen .kitchen{align-items:start}
+#kitchen .kcol{min-width:0}
+#kitchen .kcard{overflow-wrap:anywhere}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #ffb36f;outline-offset:2px}
+@media(max-width:760px){
+ .siteHeader{top:29px;padding:9px 0;background:rgba(251,247,241,.97)}
+ .headerMain{min-height:46px}
+ .headerMain .logo{margin:0}
+ .navToggle{display:flex}
+ .siteHeader .tabs{display:none;position:absolute;left:0;right:0;top:100%;margin:0;padding:10px;background:rgba(251,247,241,.99);border:1px solid var(--line);border-radius:0 0 18px 18px;box-shadow:0 15px 28px #24170d1c;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .siteHeader .tabs.navOpen{display:grid}
+ .siteHeader .tab{justify-content:flex-start;padding:12px 13px;border:1px solid var(--line);background:#fff;border-radius:12px;color:#4b4036}
+ .siteHeader .tab.on{background:#211a15;color:#fff;border-color:#211a15}
+ .siteHeader .tab span{font-size:11px}
+ .headerCart{height:40px;min-width:44px}
+ .bar{bottom:8px;width:calc(100% - 20px);padding:8px 9px 8px 14px}
+ .bar button{font-size:11px;padding:10px 13px}
+ .modal{padding:0;place-items:end center}
+ .sheet{width:100%;max-width:none;max-height:94dvh;border-radius:24px 24px 0 0;padding:18px 16px calc(20px + env(safe-area-inset-bottom))}
+ #cartModal .sheet{max-height:94dvh}
+ #cartItems{max-height:25dvh}
+ .cartLine{grid-template-columns:48px minmax(0,1fr) auto;gap:9px;padding:9px 0}
+ .cartLine>img{width:48px;height:48px}
+ .cartLineInfo>b{font-size:12px}
+ .cartLineTotal{font-size:12px}
+ #cartModal .sheet>div[style*="display:flex;gap:8px"]{gap:6px!important}
+ #cartModal .sheet>div[style*="display:flex;gap:8px"] .btn{padding:11px 13px}
+ #admin .adminWelcome{align-items:flex-start;flex-direction:column;padding:19px}
+ #admin .adminStats{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ #admin .stat{padding:13px 10px}
+ #admin .stat small{font-size:10px}
+ #admin .two{grid-template-columns:minmax(0,1fr);gap:11px}
+ #admin .box{padding:14px}
+ #admin .box>div[style*="display:flex"]{flex-wrap:wrap}
+ #admin .box>div[style*="display:flex"] input{flex:1 1 130px!important;width:auto!important}
+ #admin .box>div[style*="display:flex"] button{flex:0 0 auto}
+ #admin .kitchen,#kitchen .kitchen{grid-template-columns:minmax(0,1fr)}
+ #admin .kcol,#kitchen .kcol{padding:12px}
+ #admin .adminQuick button{padding:10px 12px}
+ #booking .two,#account .two{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:420px){
+ .headerMain .logo h1{font-size:21px}
+ .headerMain .lm{width:40px;height:40px}
+ .headerCart{padding:0 9px}
+ .siteHeader .tabs.navOpen{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .adminWelcome{border-radius:17px}
+ .cartLine{grid-template-columns:43px minmax(0,1fr) auto;gap:7px}
+ .cartLine>img{width:43px;height:43px}
+ .cartQty button{width:25px;height:25px}
+ #cartModal .sheet{padding-left:13px;padding-right:13px}
+ #cartModal .tot{font-size:12px}
+ #cartModal .tot.total{font-size:17px}
+}
+
 </style></head><body>
 <div class="top"><span>📍 <b>ZION RESTO</b> • Independence Layout, Enugu</span><span>⏱ 8am–11pm • 🚀 25–45 mins • ☎ +234 700 000 0000</span></div>
 <div class="wrap">
-<header><div class="logo"><div class="lm">🔥</div><div><h1>ZION<br><span>RESTO</span></h1><p>ENUGU • LOCAL CUISINE</p></div></div>
-<div class="tabs">
-<button class="tab on" data-p="home" onclick="go('home')">🏠 Home</button>
-<button class="tab" data-p="menu" onclick="go('menu')">🍲 Menu</button>
-<button class="tab" data-p="track" onclick="go('track')">📦 Track</button>
-<button class="tab" data-p="booking" onclick="go('booking')">🎂 Book / Event</button>
-<button class="tab" data-p="qr" onclick="go('qr')">📷 QR / Tables</button>
-<button class="tab" data-p="kitchen" onclick="go('kitchen')">👨‍🍳 Kitchen</button>
-<button class="tab" data-p="admin" onclick="go('admin')">📊 Admin</button>
-<button class="tab" data-p="account" onclick="go('account')">👤 Account</button>
-</div></header>
+<header class="siteHeader"><div class="headerMain"><div class="logo"><div class="lm">🔥</div><div><h1>ZION<br><span>RESTO</span></h1><p>ENUGU • LOCAL CUISINE</p></div></div>
+<div class="headerActions"><button class="headerCart" onclick="openCart()" aria-label="Open shopping cart">🛒 <span id="headerCartCount">0</span></button><button class="navToggle" id="navToggle" onclick="toggleNav()" aria-label="Toggle navigation" aria-expanded="false"><span></span><span></span><span></span></button></div></div>
+<nav class="tabs" id="mainNav" aria-label="Main navigation">
+<button class="tab on" data-p="home" onclick="go('home')">⌂ <span>Home</span></button>
+<button class="tab" data-p="menu" onclick="go('menu')">🍲 <span>Menu</span></button>
+<button class="tab" data-p="track" onclick="go('track')">📦 <span>Track order</span></button>
+<button class="tab" data-p="booking" onclick="go('booking')">🎂 <span>Bookings</span></button>
+<button class="tab" data-p="qr" onclick="go('qr')">▦ <span>QR / Tables</span></button>
+<button class="tab" data-p="kitchen" onclick="go('kitchen')">👨‍🍳 <span>Kitchen</span></button>
+<button class="tab" data-p="admin" onclick="go('admin')">▤ <span>Admin</span></button>
+<button class="tab" data-p="account" onclick="go('account')">♙ <span>Account</span></button>
+</nav></header>
 
 <div id="tableBanner" class="banner">🪑 <b id="tableText">You are on Table 4</b> — Scan = Menu + Order to your table. No queue.</div>
 
@@ -139,7 +256,9 @@ footer{background:#19130f;color:#fff;margin-top:34px;padding:30px 14px;text-alig
 
 <!-- ADMIN -->
 <div id="admin" class="page">
-<h3 class="sec">📊 Admin Dashboard — Zion Resto</h3><p class="sub">Demo Admin: No password needed for demo. In live PHP, this page requires Admin login + Role.</p>
+<div class="adminWelcome"><div><span class="adminEyebrow">ZION RESTO CONTROL CENTRE</span><h3>Good day, Admin 👋</h3><p>Monitor sales, manage your menu and keep orders moving.</p></div><span class="liveDot">● DEMO OVERVIEW</span></div>
+<div class="adminQuick"><button onclick="document.getElementById('admin').querySelector('.adminStats').scrollIntoView({behavior:'smooth'})">▦ Overview</button><button onclick="document.getElementById('adminMenu').scrollIntoView({behavior:'smooth'})">🍲 Menu</button><button onclick="document.getElementById('setHours').scrollIntoView({behavior:'smooth'})">⚙ Settings</button><button onclick="downloadReport()">↓ Reports</button></div>
+<p class="sub adminNote">Demo dashboard: sample figures and browser-only data. A live deployment should use secure staff login, permissions and a PHP/MySQL database.</p>
 <div class="adminStats"><div class="stat"><b id="aRev">₦412,500</b><br><small>Today Revenue</small></div><div class="stat"><b id="aOrd">47</b><br><small>Orders Today</small></div><div class="stat"><b id="aCust">1,240</b><br><small>Customers</small></div><div class="stat"><b>4.9 ⭐</b><br><small>Avg Rating</small></div></div>
 <div class="two" style="margin-top:14px">
 <div class="box"><h4>📈 Sales — Daily / Weekly / Monthly</h4><p>Today: <b>₦412,500</b> • This Week: <b>₦2,890,000</b> • This Month: <b>₦11,450,000</b></p><div style="height:90px;background:linear-gradient(90deg,#FF6B00 20%,#FFB800 45%,#0F7A44 70%,#FF6B00 100%);border-radius:14px;display:flex;align-items:end;justify-content:space-around;padding:10px;color:#fff;font-weight:800"><span>Mon<br>₦380k</span><span>Tue<br>₦420k</span><span>Wed<br>₦390k</span><span>Thu<br>₦460k</span><span>Fri<br>₦520k</span><span>Sat<br>₦610k</span><span>Sun<br>₦580k</span></div><button class="btn bD" style="margin-top:12px" onclick="downloadReport()">⬇ Download Sales Report (CSV)</button></div>
@@ -241,14 +360,14 @@ let reviewsList=[{food:"Ofe Oha",star:5,text:"Best Ofe Oha for Enugu! Taste like
 let codes={ZION10:10,ENUGU20:20,WELCOME:5};
 let loyalty=parseInt(localStorage.getItem('zion_loyalty')||'120');
 const fmt=n=>"₦"+Math.round(n).toLocaleString();
-function go(p){document.querySelectorAll('.page').forEach(e=>e.classList.remove('on'));document.getElementById(p).classList.add('on');document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.p===p));window.scrollTo({top:0,behavior:'smooth'});if(p==='admin')renderAdmin();if(p==='track')renderHistory();if(p==='account')updateLoyalty()}
+function toggleNav(){let nav=document.getElementById('mainNav'),btn=document.getElementById('navToggle');let open=nav.classList.toggle('navOpen');btn.classList.toggle('active',open);btn.setAttribute('aria-expanded',open?'true':'false')}\nfunction go(p){document.getElementById('mainNav')?.classList.remove('navOpen');document.getElementById('navToggle')?.classList.remove('active');document.getElementById('navToggle')?.setAttribute('aria-expanded','false');document.querySelectorAll('.page').forEach(e=>e.classList.remove('on'));document.getElementById(p).classList.add('on');document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.p===p));window.scrollTo({top:0,behavior:'smooth'});if(p==='admin')renderAdmin();if(p==='track')renderHistory();if(p==='account')updateLoyalty()}
 function chips(id){document.getElementById(id).innerHTML=CATS.map(c=>`<button class="chip ${c===cat?'on':''}" onclick="setCat('${c}')">${c}</button>`).join('')}
 function setCat(c){cat=c;render()}
 function card(m){if(!m.avail) return `<div class="card" style="opacity:.6"><div class="im"><img loading="lazy" alt="${m.name}" src="${m.img}"><span>${m.cat}</span><em>OUT OF STOCK</em></div><div class="cb"><h4>${m.name}</h4><small>${m.desc}</small><div class="pr"><div class="price">${fmt(m.price)}</div><button class="add" style="background:#999">Sold Out</button></div></div></div>`;return `<div class="card"><div class="im" onclick="openDish(${m.id})"><img loading="lazy" alt="${m.name}" src="${m.img}"><span>${m.cat}</span>${m.tag?`<em>${m.tag}</em>`:''}</div><div class="cb" onclick="openDish(${m.id})"><h4>${m.name} ⭐ 4.9</h4><small>${m.desc}</small></div><div class="cb" style="padding-top:0"><div class="pr"><div class="price">${fmt(m.price)} ${m.old?`<s>${fmt(m.old)}</s>`:''}</div>${cart[m.id]?`<div class="qty"><button onclick="event.stopPropagation();chg(${m.id},-1)">-</button><b>${cart[m.id]}</b><button onclick="event.stopPropagation();chg(${m.id},1)">+</button></div>`:`<button class="add" onclick="event.stopPropagation();add(${m.id})">Add +</button>`}</div></div></div>`}
 function render(){chips('chips');chips('chips2');let q=(document.getElementById('search')?.value||document.getElementById('search2')?.value||"").toLowerCase();let list=MENU.filter(m=>(cat==="All"||m.cat===cat)&&(m.name+m.desc).toLowerCase().includes(q));document.getElementById('homeGrid').innerHTML=list.slice(0,6).map(card).join('');document.getElementById('menuGrid').innerHTML=list.map(card).join('')||"<p>No food found.</p>";upd();renderReviews();renderHistory();renderKitchen();renderAdminMenu()}
 function add(id){cart[id]=(cart[id]||0)+1;render()}function chg(id,d){cart[id]+=d;if(cart[id]<=0)delete cart[id];render()}
-function upd(){let c=0,t=0;for(let id in cart){let m=MENU.find(x=>x.id==id);c+=cart[id];t+=m.price*cart[id]}let mode=document.querySelector('input[name="mode"]:checked')?.value||'delivery';let del=mode==='delivery'?1500:0;if(t>=30000)del=0;let disc=t*promo/100;document.getElementById('cartCount2').innerText=c+" items";document.getElementById('cartTotal').innerText=fmt(t-disc+del);document.getElementById('subT').innerText=fmt(t);document.getElementById('delT').innerText=fmt(del);document.getElementById('discT').innerText="-"+fmt(disc);document.getElementById('grandT').innerText=fmt(t-disc+del)}
-function openCart(){let h="";for(let id in cart){let m=MENU.find(x=>x.id==id);h+=`<div class="line"><img src="${m.img}"><div style="flex:1"><b>${m.name}</b><br><small>${fmt(m.price)} x ${cart[id]}</small></div><b>${fmt(m.price*cart[id])}</b> <button onclick="chg(${id},-1)" style="background:#eee;padding:6px 10px;border-radius:999px">-</button></div>`}document.getElementById('cartItems').innerHTML=h||"<p>Cart empty. Add Ofe Oha first 😋</p>";upd();document.getElementById('cartModal').classList.add('open')}
+function upd(){let c=0,t=0;for(let id in cart){let m=MENU.find(x=>x.id==id);c+=cart[id];t+=m.price*cart[id]}let mode=document.querySelector('input[name="mode"]:checked')?.value||'delivery';let del=mode==='delivery'?1500:0;if(t>=30000)del=0;let disc=t*promo/100;document.getElementById('cartCount2').innerText=c+" items";document.getElementById('headerCartCount').innerText=c;document.getElementById('cartTotal').innerText=fmt(t-disc+del);document.getElementById('subT').innerText=fmt(t);document.getElementById('delT').innerText=fmt(del);document.getElementById('discT').innerText="-"+fmt(disc);document.getElementById('grandT').innerText=fmt(t-disc+del)}
+function openCart(){let h="";for(let id in cart){let m=MENU.find(x=>x.id==id);h+=`<div class="line cartLine"><img src="${m.img}" alt="${m.name}"><div class="cartLineInfo"><b>${m.name}</b><small>${fmt(m.price)} each</small><div class="cartQty"><button aria-label="Remove one ${m.name}" onclick="chg(${id},-1)">−</button><b>${cart[id]}</b><button aria-label="Add one ${m.name}" onclick="chg(${id},1)">+</button></div></div><strong class="cartLineTotal">${fmt(m.price*cart[id])}</strong></div>`}document.getElementById('cartItems').innerHTML=h||"<p>Cart empty. Add Ofe Oha first 😋</p>";upd();document.getElementById('cartModal').classList.add('open')}
 function closeCart(){document.getElementById('cartModal').classList.remove('open')}
 function openDish(id){currentDish=MENU.find(m=>m.id==id);sizeMult=1;document.getElementById('dishName').innerText=currentDish.name;document.getElementById('dishImg').src=currentDish.img;document.getElementById('dishDesc').innerText=currentDish.desc+" • Category: "+currentDish.cat+" • Rating 4.9 ⭐ (214 reviews) • Prep: 20-30 mins • Allergens: Ask staff";document.getElementById('dishPrice').innerText=fmt(currentDish.price);document.getElementById('dishReviews').innerHTML=reviewsList.filter(r=>currentDish.name.includes(r.food)||r.food.includes(currentDish.name.split(' ')[0])).map(r=>`<div class="review"><b>${r.food} • ${'⭐'.repeat(r.star)}</b><br>${r.text}</div>`).join('')||"<p style='font-size:13px;color:#888'>No reviews yet. Be first!</p>";document.getElementById('dishModal').classList.add('open')}
 function closeDish(){document.getElementById('dishModal').classList.remove('open')}
